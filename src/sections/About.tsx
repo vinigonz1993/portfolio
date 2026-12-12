@@ -107,8 +107,8 @@ const About = () => (
           <p>
             I'm a <Highlight>Senior Software Engineer</Highlight> with +8 years of
             experience building production backend and full-stack systems, most
-            recently a clinical platform that handles patient health information
-            under <Highlight>PHIPA</Highlight>.
+            recently a platform that handles sensitive data under strict
+            compliance requirements (<Highlight>PHIPA</Highlight>).
           </p>
 
           <p>
@@ -149,7 +149,7 @@ const About = () => (
           <Fact>
             <Icon><FaShieldAlt /></Icon>
             <FactContent>
-              <strong>PHIPA</strong>
+              <strong>Security &amp; compliance</strong>
               <span>RBAC, encryption, audit logging</span>
             </FactContent>
           </Fact>

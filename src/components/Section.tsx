@@ -1,4 +1,5 @@
 import styled, { css } from "styled-components";
+import { fadeIn, fadeOut } from "../styles/fade";
 
 interface WrapperProps {
   $alt?: boolean;
@@ -11,9 +12,13 @@ const Wrapper = styled.section<WrapperProps>`
   ${({ $alt, theme }) =>
     $alt &&
     css`
-      background: ${theme.colors.backgroundAlt};
-      border-top: 1px solid ${theme.colors.border};
-      border-bottom: 1px solid ${theme.colors.border};
+      background: linear-gradient(
+        to bottom,
+        ${fadeIn(theme.colors.backgroundAlt, 1, 0, 28)},
+        ${theme.colors.backgroundAlt} 28%,
+        ${theme.colors.backgroundAlt} 72%,
+        ${fadeOut(theme.colors.backgroundAlt, 1, 72, 100)}
+      );
     `}
 `;
 

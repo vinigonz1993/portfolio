@@ -163,7 +163,7 @@ const Projects = () => (
     <SectionHeader
       eyebrow="04 / Projects"
       title="Things I've built."
-      subtitle="A selection of products and tools, from clinical research platforms to developer tooling."
+      subtitle="A selection of products and tools, from data platforms to developer tooling."
     />
 
     <Grid>

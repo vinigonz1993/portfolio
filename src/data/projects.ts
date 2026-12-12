@@ -16,7 +16,7 @@ export const projects: Project[] = [
   {
     name: "Seahorse",
     description:
-      "Seahorse is a clinical research platform that centralizes healthcare workflows, patient data collection, and study operations, with customizable intake forms, structured clinical data, and document processing.",
+      "Seahorse is a research platform that centralizes workflows, data collection, and operations, with customizable intake forms, structured data, and document processing.",
     technologies: [
       "Python",
       "Django",

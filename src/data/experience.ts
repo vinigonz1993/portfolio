@@ -4,9 +4,9 @@ export const experiences = [
     role: "Senior Software Engineer",
     sector: "GeneRxN / Ottawa Memory Clinic",
     description: [
-        "Lead backend architecture for a clinical Django REST Framework and Node.js platform covering clinical workflows, document processing and patient data ingestion.",
+        "Lead backend architecture for a Django REST Framework and Node.js platform covering complex workflows, document processing and sensitive data ingestion.",
         "Maintain 99% test coverage through TDD, including integration tests that mock Microsoft Graph API, AWS (boto3/moto) and external API wrappers.",
-        "Built PHIPA-compliant handling of patient health information, including role-based access control and encryption, plus audit logging of every record access and change.",
+        "Built PHIPA-compliant handling of sensitive personal information, including role-based access control and encryption, plus audit logging of every record access and change.",
         "Designed enterprise SSO with Microsoft Graph API, giving staff one secure login tied to their Microsoft identities.",
         "Introduced RabbitMQ to move long-running work off the request path, improving responsiveness and reliability.",
         "Replaced manual AWS configuration with Terraform, operate production EKS clusters, and built GitHub Actions CI/CD for repeatable multi-environment releases.",

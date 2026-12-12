@@ -4,6 +4,7 @@ import { FaGithub, FaLinkedin, FaFileAlt, FaCode, FaServer, FaCloud, FaArrowDown
 import Section from "../components/Section";
 import { Button } from "../components/Button";
 import profile from "../assets/profile.jpg";
+import { fadeOut } from "../styles/fade";
 
 const float = keyframes`
   0%, 100% { transform: translateY(0); }
@@ -16,30 +17,27 @@ const Background = styled.div`
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
+  mask-image: linear-gradient(to bottom, ${fadeOut("#000000", 1, 20, 100)});
+  -webkit-mask-image: linear-gradient(to bottom, ${fadeOut("#000000", 1, 20, 100)});
 
   &::before {
     content: "";
     position: absolute;
     inset: 0;
-    background-image:
-      linear-gradient(${({theme}) => theme.colors.border} 1px, transparent 1px),
-      linear-gradient(90deg, ${({theme}) => theme.colors.border} 1px, transparent 1px);
-    background-size: 56px 56px;
-    opacity: 0.55;
-    mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 20%, transparent 75%);
-    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 20%, transparent 75%);
+    background:
+      linear-gradient(135deg, ${({theme}) => fadeOut(theme.colors.primary, 0.14, 0, 70)}),
+      linear-gradient(315deg, ${({theme}) => fadeOut(theme.colors.accent, 0.12, 0, 70)});
   }
 
   &::after {
     content: "";
     position: absolute;
-    top: -20%;
-    right: -10%;
-    width: 60vw;
-    max-width: 800px;
+    top: -25%;
+    right: -15%;
+    width: 70vw;
+    max-width: 900px;
     aspect-ratio: 1;
-    border-radius: 50%;
-    background: radial-gradient(circle, ${({theme}) => theme.colors.primary}26 0%, transparent 65%);
+    background: radial-gradient(circle closest-side, ${({theme}) => fadeOut(theme.colors.primary, 0.14)});
   }
 `;
 
@@ -101,6 +99,8 @@ const Title = styled.h1`
     display: block;
     margin-top: 0.5rem;
     font-size: 0.5em;
+    line-height: 1.3;
+    padding-bottom: 0.15em;
     letter-spacing: -0.01em;
     background: linear-gradient(90deg, ${({theme}) => theme.colors.primary}, ${({theme}) => theme.colors.accent});
     -webkit-background-clip: text;
@@ -111,8 +111,9 @@ const Title = styled.h1`
 
 const Subtitle = styled.p`
   font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
-  font-size: 0.88rem;
+  font-size: clamp(0.62rem, 2.6vw, 0.88rem);
   letter-spacing: 0.02em;
+  white-space: nowrap;
   color: ${({theme}) => theme.colors.primary};
   margin-bottom: 1.25rem;
 `;
@@ -131,11 +132,20 @@ const Description = styled.p`
 
 const Actions = styled.div`
   display: flex;
-  gap: 0.8rem;
-  flex-wrap: wrap;
+  gap: 0.6rem;
+  flex-wrap: nowrap;
+
+  a {
+    padding: 0.8rem clamp(0.85rem, 1.5vw, 1.35rem);
+    white-space: nowrap;
+  }
 
   @media (max-width: 900px) {
     justify-content: center;
+  }
+
+  @media (max-width: 520px) {
+    flex-wrap: wrap;
   }
 `;
 
@@ -257,13 +267,13 @@ const Hero = () => {
             <span>Senior Software Engineer</span>
           </Title>
 
-          <Subtitle>Secure backends · Cloud infrastructure · Healthcare platforms</Subtitle>
+          <Subtitle>Full-Stack · Cloud Infrastructure · API Integrations</Subtitle>
 
           <Description>
             I build and operate production-grade full-stack systems with Python,
             Django, Node.js, React, and TypeScript, deployed on AWS EKS with
             Terraform and CI/CD. Most recently, I've led backend architecture for
-            a clinical platform handling patient data under PHIPA.
+            a platform handling sensitive data under strict compliance requirements.
           </Description>
 
           <Actions>
