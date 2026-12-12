@@ -12,7 +12,8 @@ const GlobalStyle = createGlobalStyle`
 html {
   scroll-behavior: smooth;
   background: ${({theme}) => theme.colors.background};
-  scroll-padding-top: 6rem;
+  color-scheme: ${({theme}) => theme.mode};
+  scroll-padding-top: 5rem;
 }
 
 
@@ -26,6 +27,10 @@ body {
 
   line-height: 1.7;
 
+  overflow-x: hidden;
+
+  transition: background 0.3s ease, color 0.3s ease;
+
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
@@ -36,7 +41,7 @@ body {
 
   background: ${({theme}) => theme.colors.primary};
 
-  color: ${({theme}) => theme.colors.background};
+  color: ${({theme}) => theme.colors.onPrimary};
 
 }
 
@@ -92,7 +97,7 @@ p {
 
 
 section {
-  padding: 5.5rem 0;
+  padding: 6rem 0;
 }
 
 
@@ -102,6 +107,11 @@ section {
     padding: 4rem 0;
   }
 
+}
+
+:focus-visible {
+  outline: 2px solid ${({theme}) => theme.colors.primary};
+  outline-offset: 3px;
 }
 
 

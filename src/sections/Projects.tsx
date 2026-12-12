@@ -1,73 +1,103 @@
 import styled from "styled-components";
 import { FaArrowUpRightFromSquare } from "react-icons/fa6";
 import Section from "../components/Section";
-import { Button } from "../components/Button";
-import Title from "../utils/Title";
-import Card from "../utils/Card";
+import SectionHeader from "../components/SectionHeader";
+import Reveal from "../components/Reveal";
 import { projects } from "../data/projects";
 
-const List = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-`;
+const MAX_TAGS = 6;
 
-const Row = styled(Card)`
+const Grid = styled.div`
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-  align-items: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
 
-  @media (max-width: 900px) {
-    grid-template-columns: 1fr;
+  & > div {
+    display: flex;
+
+    & > * {
+      flex: 1;
+    }
   }
-`;
 
-interface ColProps {
-  $order: number;
-}
+  & > div:first-child {
+    grid-column: 1 / -1;
+  }
 
-const Col = styled.div<ColProps>`
-  order: ${({ $order }) => $order};
-
-  @media (max-width: 900px) {
-    order: initial;
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
   }
 `;
 
 const Preview = styled.div`
   overflow: hidden;
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  border-radius: ${({ theme }) => theme.radius.md};
-  background: ${({ theme }) => theme.colors.background};
-`;
-
-const ProjectName = styled.h3`
-  font-size: 1.4rem;
-  margin-bottom: 0.8rem;
+  background: ${({theme}) => theme.colors.backgroundAlt};
+  border-bottom: 1px solid ${({theme}) => theme.colors.border};
 `;
 
 const ProjectImage = styled.img`
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  transition: transform 0.35s ease;
+  object-position: top;
+  transition: transform 0.5s ease;
+`;
 
-  ${Preview}:hover & {
-    transform: scale(1.025);
-  }
+const Body = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: clamp(1.25rem, 3vw, 1.9rem);
+`;
+
+const Index = styled.span`
+  font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: ${({theme}) => theme.colors.accent};
+`;
+
+const ProjectName = styled.h3`
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
 `;
 
 const Description = styled.p`
-  color: ${({ theme }) => theme.colors.textSecondary};
-  margin-bottom: 1.25rem;
+  line-height: 1.7;
 `;
 
-const ProjectButton = styled(Button)`
-  gap: 0.65rem;
-  padding: 0.4rem 0.8rem;
-  font-size: 0.7rem;
-  box-shadow: 0 8px 18px rgba(20, 125, 112, 0.16);
+const Tags = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+`;
+
+const Tag = styled.span`
+  padding: 0.22rem 0.7rem;
+  border-radius: 999px;
+  background: ${({theme}) => theme.colors.primarySoft};
+  color: ${({theme}) => theme.colors.primary};
+  font-size: 0.78rem;
+  font-weight: 600;
+`;
+
+const MoreTag = styled(Tag)`
+  background: transparent;
+  border: 1px solid ${({theme}) => theme.colors.border};
+  color: ${({theme}) => theme.colors.textSecondary};
+`;
+
+const Link = styled.a`
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: ${({theme}) => theme.colors.primary};
+  font-size: 0.92rem;
+  font-weight: 700;
 
   svg {
     font-size: 0.8rem;
@@ -75,70 +105,108 @@ const ProjectButton = styled(Button)`
   }
 
   &:hover svg {
-    transform: translate(2px, -2px);
+    transform: translate(3px, -3px);
   }
 `;
 
-const Tags = styled.div`
+const Card = styled.article<{ $featured: boolean }>`
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1.4rem;
+  flex-direction: column;
+  overflow: hidden;
+  background: ${({theme}) => theme.colors.surface};
+  border: 1px solid ${({theme}) => theme.colors.border};
+  border-radius: ${({theme}) => theme.radius.lg};
+  box-shadow: ${({theme}) => theme.shadows.card};
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    border-color: ${({theme}) => theme.colors.primary}66;
+    box-shadow: ${({theme}) => theme.shadows.cardHover};
+  }
+
+  &:hover ${ProjectImage} {
+    transform: scale(1.04);
+  }
+
+  @media (min-width: 861px) {
+    ${({ $featured }) =>
+      $featured &&
+      `
+        flex-direction: row;
+
+        ${Preview} {
+          flex: 1.15;
+          border-bottom: 0;
+          border-right: 1px solid transparent;
+        }
+
+        ${ProjectImage} {
+          height: 100%;
+          aspect-ratio: auto;
+        }
+
+        ${Body} {
+          flex: 1;
+          justify-content: center;
+        }
+
+        ${ProjectName} {
+          font-size: 1.9rem;
+        }
+      `}
+  }
 `;
 
-const Tag = styled.span`
-  padding: 0.3rem 0.8rem;
-  border-radius: 20px;
-  background: ${({ theme }) => theme.colors.background};
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  font-size: 0.85rem;
-  color: ${({ theme }) => theme.colors.textSecondary};
-`;
+const Projects = () => (
+  <Section id="projects">
+    <SectionHeader
+      eyebrow="04 / Projects"
+      title="Things I've built."
+      subtitle="A selection of products and tools, from clinical research platforms to developer tooling."
+    />
 
-const Projects = () => {
-  return (
-    <Section id="projects">
-      <Title>Projects</Title>
+    <Grid>
+      {projects.map((project, index) => {
+        const visibleTags = project.technologies.slice(0, MAX_TAGS);
+        const hiddenCount = project.technologies.length - visibleTags.length;
 
-      <List>
-        {projects.map((project, index) => {
-          const isEven = (index + 1) % 2 === 0;
+        return (
+          <Reveal key={project.name} delay={(index % 2) * 0.08}>
+            <Card $featured={index === 0}>
+              <Preview>
+                <ProjectImage
+                  src={project.image}
+                  alt={`Screenshot of the ${project.name} project interface`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </Preview>
 
-          return (
-            <Row key={project.name}>
-              <Col $order={isEven ? 2 : 1}>
-                <Preview>
-                  <ProjectImage
-                    src={project.image}
-                    alt={`Screenshot of the ${project.name} project interface`}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </Preview>
-              </Col>
-
-              <Col $order={isEven ? 1 : 2}>
+              <Body>
+                <Index>{String(index + 1).padStart(2, "0")}</Index>
                 <ProjectName>{project.name}</ProjectName>
                 <Description>{project.description}</Description>
 
                 {project.url && (
-                  <ProjectButton href={project.url} target="_blank" rel="noopener noreferrer">
-                    View {project.name} project <FaArrowUpRightFromSquare aria-hidden="true" />
-                  </ProjectButton>
+                  <Link href={project.url} target="_blank" rel="noopener noreferrer">
+                    View {project.name} <FaArrowUpRightFromSquare aria-hidden="true" />
+                  </Link>
                 )}
 
                 <Tags>
-                  {project.technologies.map((tech) => (
+                  {visibleTags.map((tech) => (
                     <Tag key={tech}>{tech}</Tag>
                   ))}
+                  {hiddenCount > 0 && <MoreTag>+{hiddenCount}</MoreTag>}
                 </Tags>
-              </Col>
-            </Row>
-          );
-        })}
-      </List>
-    </Section>
-  );
-};
+              </Body>
+            </Card>
+          </Reveal>
+        );
+      })}
+    </Grid>
+  </Section>
+);
 
 export default Projects;

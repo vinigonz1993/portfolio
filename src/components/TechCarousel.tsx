@@ -5,15 +5,17 @@ import { technologies } from "../data/technologies";
 const Wrapper = styled.div`
     overflow:hidden;
     width:100%;
-    margin-top:3rem;
-    margin-bottom:3rem;
+    margin-top:0;
+    margin-bottom:4rem;
+    padding:0.5rem 0;
+    mask-image:linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    -webkit-mask-image:linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
 `;
 
 const Track = styled.div`
     display:flex;
-    gap:1rem;
     width:max-content;
-    animation:scroll 30s linear infinite;
+    animation:scroll 45s linear infinite;
 
     @keyframes scroll {
         from {
@@ -31,20 +33,20 @@ const Track = styled.div`
 `;
 
 const Tech = styled.div`
-    min-width:120px;
-    height:100px;
-    border-radius:${({theme})=>theme.radius.md};
-
     display:flex;
-    flex-direction:column;
     align-items:center;
-    justify-content:center;
-    gap:0.5rem;
-
-    color:${({theme})=>theme.colors.textSecondary};
-
-    svg{
-        font-size:2.5rem;
+    gap:0.65rem;
+    padding:0.7rem 1.15rem;
+    border-radius:999px;
+    background:${({theme})=>theme.colors.surface};
+    border:1px solid ${({theme})=>theme.colors.border};
+    box-shadow:${({theme})=>theme.shadows.card};
+    color:${({theme})=>theme.colors.text};
+    font-size:0.92rem;
+    font-weight:600;
+    white-space:nowrap;
+    margin-right:1rem;
+        font-size:1.3rem;
         color:${({theme})=>theme.colors.primary};
     }
 `;

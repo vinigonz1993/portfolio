@@ -14,29 +14,9 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    name: "MindTest",
-    description:
-      "MindTest is a decision-assessment platform designed to reveal how people make decisions under ambiguity, pressure, and real-world constraints. It combines problem-based learning, applied cognitive assessment, structured corporate storytelling, and decision governance into a unified methodology that transforms behavioral evidence into structured, auditable, and longitudinal data.",
-    technologies: [
-      "Python",
-      "Django",
-      "Django REST Framework",
-      "React",
-      "TypeScript",
-      "PostgreSQL",
-      "AWS",
-      "Docker",
-      "OpenAI API",
-      "API Integration",
-      "Terraform"
-    ],
-    image: mindtestImage,
-    url: "https://pro.mindtest.com.br"
-  },
-  {
     name: "Seahorse",
     description:
-      "Seahorse is a clinical research platform designed to support healthcare workflows, patient data collection, and study operations through a centralized web application. It integrates structured clinical data, customizable intake forms, document processing, and operational tooling to streamline research and patient management workflows.",
+      "Seahorse is a clinical research platform that centralizes healthcare workflows, patient data collection, and study operations, with customizable intake forms, structured clinical data, and document processing.",
     technologies: [
       "Python",
       "Django",
@@ -54,6 +34,26 @@ export const projects: Project[] = [
     ],
     image: seahorseImage,
     url: null
+  },
+  {
+    name: "MindTest",
+    description:
+      "MindTest is a decision-assessment platform that reveals how people make decisions under ambiguity, pressure, and real-world constraints, turning behavioral evidence into structured, auditable, longitudinal data.",
+    technologies: [
+      "Python",
+      "Django",
+      "Django REST Framework",
+      "React",
+      "TypeScript",
+      "PostgreSQL",
+      "AWS",
+      "Docker",
+      "OpenAI API",
+      "API Integration",
+      "Terraform"
+    ],
+    image: mindtestImage,
+    url: "https://pro.mindtest.com.br"
   },
   {
     name: "Tracevault",
@@ -86,7 +86,7 @@ export const projects: Project[] = [
   {
     name: "VPSLens",
     description:
-      "VPSLens is an operational dashboard for securely monitoring and managing Linux VPS infrastructure through SSH. It provides centralized visibility into remote servers, Docker containers, runtime information, and operational controls from a single desktop interface.",
+      "VPSLens is a desktop dashboard for securely monitoring and managing Linux VPS infrastructure over SSH, with visibility into servers, Docker containers, and runtime information.",
     technologies: [
       "TypeScript",
       "Node.js",
