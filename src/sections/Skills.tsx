@@ -4,6 +4,7 @@ import SectionHeader from "../components/SectionHeader";
 import Reveal from "../components/Reveal";
 import Card from "../utils/Card";
 import { technologies } from "../data/technologies";
+import { projects } from "../data/projects";
 
 const Grid = styled.div`
   display: grid;
@@ -67,6 +68,69 @@ const Skill = styled.div`
   }
 `;
 
+const Popup = styled.div`
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translate(-50%, 4px);
+  min-width: 160px;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  background: ${({theme}) => theme.colors.surface};
+  border: 1px solid ${({theme}) => theme.colors.primary};
+  box-shadow: ${({theme}) => theme.shadows.card};
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+  z-index: 20;
+  text-align: left;
+`;
+
+const PopupTitle = styled.div`
+  font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: ${({theme}) => theme.colors.primary};
+  margin-bottom: 0.4rem;
+`;
+
+const PopupList = styled.ul`
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: ${({theme}) => theme.colors.text};
+  white-space: nowrap;
+
+  li + li {
+    margin-top: 0.2rem;
+  }
+`;
+
+const SkillWrapper = styled.div`
+  position: relative;
+
+  &:hover ${Popup}, &:focus-within ${Popup} {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+`;
+
+const projectsUsing = (techName: string) =>
+  projects
+    .filter((project) =>
+      project.technologies.some((t) => {
+        const a = t.toLowerCase();
+        const b = techName.toLowerCase();
+        return a === b || b.startsWith(a + " ");
+      })
+    )
+    .map((project) => project.name);
+
 const Skills = () => {
   const categories = [...new Set(technologies.map((tech) => tech.category))];
 
@@ -87,11 +151,24 @@ const Skills = () => {
                   .filter((tech) => tech.category === category)
                   .map((tech) => {
                     const Icon = tech.icon;
+                    const used = projectsUsing(tech.name);
                     return (
-                      <Skill key={tech.name}>
-                        <Icon />
-                        {tech.name}
-                      </Skill>
+                      <SkillWrapper key={tech.name}>
+                        <Skill tabIndex={used.length ? 0 : undefined}>
+                          <Icon />
+                          {tech.name}
+                        </Skill>
+                        {used.length > 0 && (
+                          <Popup role="tooltip">
+                            <PopupTitle>Used in</PopupTitle>
+                            <PopupList>
+                              {used.map((name) => (
+                                <li key={name}>{name}</li>
+                              ))}
+                            </PopupList>
+                          </Popup>
+                        )}
+                      </SkillWrapper>
                     );
                   })}
               </Items>
