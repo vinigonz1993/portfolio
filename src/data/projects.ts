@@ -3,6 +3,8 @@ import tracevaultImage from "../assets/tracevault.png";
 import mindtestImage from "../assets/mindtest.png";
 import seahorseImage from "../assets/seahorse.png";
 import mochaImage from "../assets/mocha.png";
+import consultaReceitaImage from "../assets/consulta-receita.png";
+import cutAndCookImage from "../assets/cut-and-cook.png";
 
 export interface Project {
   name: string;
@@ -56,6 +58,24 @@ export const projects: Project[] = [
     url: "https://pro.mindtest.com.br"
   },
   {
+    name: "Consulta Receita Federal",
+    description:
+      "Consulta Receita Federal is a web application for looking up data from Brazil's Federal Revenue Service (Receita Federal), with a FastAPI backend, a React interface, and MCP integration.",
+    technologies: [
+      "Python",
+      "FastAPI",
+      "React",
+      "PostgreSQL",
+      "MCP",
+      "Docker",
+      "Google Cloud Storage",
+      "VPS",
+      "GitHub",
+    ],
+    image: consultaReceitaImage,
+    url: null
+  },
+  {
     name: "Tracevault",
     description:
       "Tracevault is a secure, decentralized platform for managing and auditing digital assets, providing transparent ownership tracking, structured data management, and API-driven access through a modern web interface.",
@@ -97,5 +117,18 @@ export const projects: Project[] = [
     ],
     image: vpslensImage,
     url: null
+  },
+  {
+    name: "Cut & Cook",
+    description:
+      "Cut & Cook is a web app for finding what cuts of meat, poultry, fish, and seafood are called in other countries, covering Portuguese, English, Spanish, French, German, and Italian.",
+    technologies: [
+      "React",
+      "Vite",
+      "PWA",
+      "Vercel",
+    ],
+    image: cutAndCookImage,
+    url: "https://cut-and-cook.vgonzalez.dev"
   },
 ];

@@ -1,5 +1,7 @@
 import {
   SiPython,
+  SiGo,
+  SiModelcontextprotocol,
   SiDjango,
   SiTsnode,
   SiReact,
@@ -33,6 +35,7 @@ import {
 
 export const technologies = [
     { name: "Python", category: "Languages & Frameworks", icon: SiPython },
+    { name: "Go", category: "Languages & Frameworks", icon: SiGo },
     { name: "Django REST Framework", category: "Languages & Frameworks", icon: SiDjango },
     { name: "Node.js", category: "Languages & Frameworks", icon: SiTsnode },
     { name: "NestJS", category: "Languages & Frameworks", icon: SiNestjs },
@@ -63,4 +66,5 @@ export const technologies = [
     { name: "Selenium", category: "Testing & AI Tools", icon: SiSelenium },
     { name: "Claude", category: "Testing & AI Tools", icon: SiClaude },
     { name: "GitHub Copilot", category: "Testing & AI Tools", icon: SiGithubcopilot },
+    { name: "MCP", category: "Testing & AI Tools", icon: SiModelcontextprotocol },
 ];

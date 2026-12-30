@@ -126,7 +126,7 @@ const projectsUsing = (techName: string) =>
       project.technologies.some((t) => {
         const a = t.toLowerCase();
         const b = techName.toLowerCase();
-        return a === b || b.startsWith(a + " ");
+        return a === b || b.startsWith(a + " (");
       })
     )
     .map((project) => project.name);

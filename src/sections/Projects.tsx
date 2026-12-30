@@ -1,8 +1,10 @@
+import { useState } from "react";
 import styled from "styled-components";
 import { FaArrowUpRightFromSquare } from "react-icons/fa6";
 import Section from "../components/Section";
 import SectionHeader from "../components/SectionHeader";
 import Reveal from "../components/Reveal";
+import ImageModal from "../components/ImageModal";
 import { projects } from "../data/projects";
 
 const MAX_TAGS = 6;
@@ -41,6 +43,16 @@ const ProjectImage = styled.img`
   object-fit: cover;
   object-position: top;
   transition: transform 0.5s ease;
+`;
+
+const PreviewButton = styled.button`
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
 `;
 
 const Body = styled.div`
@@ -158,55 +170,72 @@ const Card = styled.article<{ $featured: boolean }>`
   }
 `;
 
-const Projects = () => (
-  <Section id="projects">
-    <SectionHeader
-      eyebrow="04 / Projects"
-      title="Things I've built."
-      subtitle="A selection of products and tools, from data platforms to developer tooling."
-    />
+const Projects = () => {
+  const [preview, setPreview] = useState<{ src: string; alt: string } | null>(null);
 
-    <Grid>
-      {projects.map((project, index) => {
-        const visibleTags = project.technologies.slice(0, MAX_TAGS);
-        const hiddenCount = project.technologies.length - visibleTags.length;
+  return (
+    <Section id="projects">
+      <SectionHeader
+        eyebrow="04 / Projects"
+        title="Things I've built."
+        subtitle="A selection of products and tools, from data platforms to developer tooling."
+      />
 
-        return (
-          <Reveal key={project.name} delay={(index % 2) * 0.08}>
-            <Card $featured={index === 0}>
-              <Preview>
-                <ProjectImage
-                  src={project.image}
-                  alt={`Screenshot of the ${project.name} project interface`}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </Preview>
+      <Grid>
+        {projects.map((project, index) => {
+          const visibleTags = project.technologies.slice(0, MAX_TAGS);
+          const hiddenCount = project.technologies.length - visibleTags.length;
 
-              <Body>
-                <Index>{String(index + 1).padStart(2, "0")}</Index>
-                <ProjectName>{project.name}</ProjectName>
-                <Description>{project.description}</Description>
+          return (
+            <Reveal key={project.name} delay={(index % 2) * 0.08}>
+              <Card $featured={index === 0}>
+                <Preview>
+                  <PreviewButton
+                    type="button"
+                    aria-label={`Enlarge ${project.name} screenshot`}
+                    onClick={() =>
+                      setPreview({
+                        src: project.image,
+                        alt: `Screenshot of the ${project.name} project interface`,
+                      })
+                    }
+                  >
+                    <ProjectImage
+                      src={project.image}
+                      alt={`Screenshot of the ${project.name} project interface`}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </PreviewButton>
+                </Preview>
 
-                {project.url && (
-                  <Link href={project.url} target="_blank" rel="noopener noreferrer">
-                    View {project.name} <FaArrowUpRightFromSquare aria-hidden="true" />
-                  </Link>
-                )}
+                <Body>
+                  <Index>{String(index + 1).padStart(2, "0")}</Index>
+                  <ProjectName>{project.name}</ProjectName>
+                  <Description>{project.description}</Description>
 
-                <Tags>
-                  {visibleTags.map((tech) => (
-                    <Tag key={tech}>{tech}</Tag>
-                  ))}
-                  {hiddenCount > 0 && <MoreTag>+{hiddenCount}</MoreTag>}
-                </Tags>
-              </Body>
-            </Card>
-          </Reveal>
-        );
-      })}
-    </Grid>
-  </Section>
-);
+                  {project.url && (
+                    <Link href={project.url} target="_blank" rel="noopener noreferrer">
+                      View {project.name} <FaArrowUpRightFromSquare aria-hidden="true" />
+                    </Link>
+                  )}
+
+                  <Tags>
+                    {visibleTags.map((tech) => (
+                      <Tag key={tech}>{tech}</Tag>
+                    ))}
+                    {hiddenCount > 0 && <MoreTag>+{hiddenCount}</MoreTag>}
+                  </Tags>
+                </Body>
+              </Card>
+            </Reveal>
+          );
+        })}
+      </Grid>
+
+      <ImageModal image={preview} onClose={() => setPreview(null)} />
+    </Section>
+  );
+};
 
 export default Projects;
